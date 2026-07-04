@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Buat Lutfi ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff758f;
+            --bg-start: #ffe5ec;
+            --bg-end: #ffc2d1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            color: #4a4a4a;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Elemen Musik Latar */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Background Animasi Bubble Love */
+        .bubble-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(255, 77, 109, 0.15);
+            border-radius: 50%;
+            animation: rise 8s infinite linear;
+        }
+
+        .bubble::after {
+            content: '❤️';
+            font-size: 12px;
+            position: absolute;
+            top: 30%;
+            left: 30%;
+            opacity: 0.5;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Wadah Konten Utama */
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            max-width: 450px;
+            width: 90%;
+            box-sizing: border-box;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Transisi Fade In & Out Halus */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+
+        h2 { color: var(--primary-color); margin-bottom: 20px; }
+        
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(255, 117, 143, 0.3);
+        }
+        
+        button:hover { background-color: var(--primary-color); transform: scale(1.05); }
+        .btn-move { position: relative; transition: transform 0.1s ease; }
+
+        /* Kotak Surat Cinta */
+        .message-box {
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary-color);
+            text-align: left;
+            font-style: italic;
+            margin: 20px 0;
+            min-height: 80px;
+            line-height: 1.6;
+        }
+
+        /* Animasi Text Love */
+        .love-text {
+            font-family: monospace;
+            white-space: pre;
+            font-size: 8px;
+            line-height: 8px;
+            color: var(--primary-color);
+            margin: 25px 0;
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .love-text.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Halaman Hasil */
+        .result-card {
+            background: #f7f9fa;
+            border: 1px dashed var(--secondary-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        .result-item { margin: 10px 0; font-size: 15px; }
+
+        /* Efek Ketik Ending */
+        .ending-word {
+            font-size: 28px;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 10px 0;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+        .ending-word.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<div class="bubble-container" id="bubble-bg"></div>
+
+<div id="music-control" onclick="toggleMusic()">🎵 Putar Musik</div>
+<audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div id="page0" class="page active">
+        <h2>Halo Lutfi Sayang! ❤️</h2>
+        <p>Lala punya kejutan kecil interaktif khusus buat kamu. Hidupkan volume suaramu ya!</p>
+        <button onclick="startAdventure()">Buka Sekarang ✨</button>
+    </div>
+
+    <div id="page1" class="page">
+        <h2>Game 1: Tebak Kotak Hati Lala 🤭</h2>
+        <p>Coba tebak, di kotak mana rasa sayang Lala yang paling besar buat Lutfi?</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin: 20px 0;">
+            <button onclick="pilihHati('🎁 Kotak A (Salah tapi tetep sayang)')">🎁 Kotak A</button>
+            <button onclick="pilihHati('💝 Kotak B (Pilihan Tepat! Sayang banget!)')">💝 Kotak B</button>
+            <button onclick="pilihHati('🎁 Kotak C (Isinya kangen terus)')">🎁 Kotak C</button>
+        </div>
+        <p id="hasil1" style="font-weight: bold; color: var(--primary-color); min-height: 20px;"></p>
+        <button id="next1" style="display:none;" onclick="nextPage(2)">Lanjut ke Game 2! ➡️</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h2>Game 2: Pertanyaan Serius! 🤨</h2>
+        <p>Lutfi tahu kan kalau Lala cuma sayang sama Lutfi dan gak bakal berpaling?</p>
+        <div style="height: 100px; position: relative; margin-top: 20px;">
+            <button onclick="pilihJawaban('Tahu Banget ❤️ (Lala cuma buat Lutfi!)')">Tahu Banget ❤️</button>
+            <button id="btn-no" class="btn-move" onmouseover="pindahTombol()" onclick="pindahTombol()">Nggak 😜</button>
+        </div>
+        <p id="hasil2" style="font-weight: bold; color: var(--primary-color); margin-top: 20px; min-height: 20px;"></p>
+        <button id="next2" style="display:none;" onclick="nextPage(3)">Buka Halaman Hasil 📜</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h2>♡ Hasil Permainan ♡</h2>
+        <div class="result-card">
+            <div class="result-item"><strong>Game 1 (Tebak Hati):</strong> <br><span id="res-g1" style="color:var(--primary-color)">-</span></div>
+            <div class="result-item" style="margin-top:15px;"><strong>Game 2 (Kesetiaan):</strong> <br><span id="res-g2" style="color:var(--primary-color)">-</span></div>
+        </div>
+        <h3>Kesimpulan:</h3>
+        <p style="font-size: 18px; font-weight: bold; color: #6a0dad;">
+            Lutfi berhasil menjadi<br>orang yang paling dicintai lala 🤍
+        </p>
+        <button onclick="nextPage(4)">Baca Surat dari Lala ✉️</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h2>Buat Lutfi Tersayang... ✨</h2>
+        
+        <div class="message-box" id="typing-surat"></div>
+
+        <div class="love-text" id="love-heart">
+  lalalovelutfi       lalalovelutfi
+lalalovelutfial   lalalovelutfialal
+lalalovelutfialalalalalovelutfialal
+ lalalovelutfialalalalovelutfiala
+   lalalovelutfialalalalovelutfi
+     lalalovelutfialalalalove
+       lalalovelutfialalove
+         lalalovelutfiala
+           lalalovelut
+             lalalov
+               lal
+                l
+        </div>
+
+        <button id="btn-kejutan" style="display:none;" onclick="mulaiEnding()">Klik bwt Kejutan Akhir! 🎉</button>
+    </div>
+
+    <div id="page5" class="page">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px;">
+            <div class="ending-word" id="w1">lala...</div>
+            <div class="ending-word" id="w2">cinta...</div>
+            <div class="ending-word" id="w3">lutfi...</div>
+            <div class="ending-word" id="w4">selamanya ❤️</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Konfigurasi Hasil Game
+    let dataGame = { game1: "", game2: "" };
+    let musicStarted = false;
+
+    // Tambah Gelembung Hati Mengalir di Background
+    const bg = document.getElementById('bubble-bg');
+    for (let i = 0; i < 15; i++) {
+        let bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        bubble.style.width = bubble.style.height = Math.random() * 20 + 20 + 'px';
+        bubble.style.left = Math.random() * 100 + '%';
+        bubble.style.animationDelay = Math.random() * 5 + 's';
+        bubble.style.animationDuration = Math.random() * 4 + 6 + 's';
+        bg.appendChild(bubble);
+    }
+
+    // Fungsi Putar Musik Mandiri
+    function toggleMusic() {
+        const music = document.getElementById('bg-music');
+        const ctrl = document.getElementById('music-control');
+        if (music.paused) {
+            music.play().catch(e => console.log("Harus interaksi user dulu"));
+            ctrl.innerText = "⏸️ Jeda Musik";
+        } else {
+            music.pause();
+            ctrl.innerText = "🎵 Putar Musik";
+        }
+    }
+
+    function startAdventure() {
+        toggleMusic();
+        nextPage(1);
+    }
+
+    // Navigasi Perpindahan Halaman dengan Efek Fade Halus
+    function nextPage(pageNumber) {
+        const activePage = document.querySelector('.page.active');
+        const targetPage = document.getElementById('page' + pageNumber);
+        
+        if (activePage) {
+            activePage.style.opacity = 0;
+            setTimeout(() => {
+                activePage.classList.remove('active');
+                targetPage.classList.add('active');
+                setTimeout(() => { targetPage.style.opacity = 1; }, 50);
+                
+                // Trigger Event Spesial per Halaman
+                if(pageNumber === 3) tampilkanHasilAkhir();
+                if(pageNumber === 4) mulaiEfekKetikSurat();
+            }, 800); // Durasi fade-out (0.8 detik)
+        }
+    }
+
+    // Game 1
+    function pilihHati(pilihan) {
+        dataGame.game1 = pilihan;
+        document.getElementById('hasil1').innerText = "Tercatat! Lala tahu kamu pilih ini 🥰";
+        document.getElementById('next1').style.display = 'inline-block';
+    }
+
+    // Game 2: Tombol Berlari Manja
+    function pindahTombol() {
+        const btnNo = document.getElementById('btn-no');
+        const x = Math.random() * 140 - 70;
+        const y = Math.random() * 50 - 25;
+        btnNo.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function pilihJawaban(jawaban) {
+        dataGame.game2 = jawaban;
+        document.getElementById('hasil2').innerText = "Yeay! Makasih udah selalu percaya ya 💖";
+        document.getElementById('next2').style.display = 'inline-block';
+        document.getElementById('btn-no').style.transform = 'none';
+    }
+
+    // Pengisian Data ke Halaman Rekapitulasi
+    function tampilkanHasilAkhir() {
+        document.getElementById('res-g1').innerText = dataGame.game1;
+        document.getElementById('res-g2').innerText = dataGame.game2;
+        // Langsung kirim data secara senyap ke Discord kamu!
+        kirimKeDiscord();
+    }
+
+    // Animasi Efek Mengetik Surat Berjeda Kumulatif
+    function mulaiEfekKetikSurat() {
+        const box = document.getElementById('typing-surat');
+        const bagianTeks = [
+            "Lutfi... ",
+            "Aku tahu kadang kamu suka merasa cemas atau takut... ",
+            "Tapi tolong dengerin ini ya, kamu gak perlu khawatir aku bakal berpaling. ",
+            "Di hati aku cuma ada kamu, sekarang, besok, dan selamanya. Kamu berharga banget buat aku. 💕"
+        ];
+        
+        let barisIndex = 0;
+        let hurufIndex = 0;
+
+        function ketik() {
+            if (barisIndex < bagianTeks.length) {
+                if (hurufIndex < bagianTeks[barisIndex].length) {
+                    box.innerHTML += bagianTeks[barisIndex].charAt(hurufIndex);
+                    hurufIndex++;
+                    setTimeout(ketik, 40); // kecepatan ketik per huruf
+                } else {
+                    box.innerHTML += "<br><br>"; // Beri jarak antar paragraf surat
+                    barisIndex++;
+                    hurufIndex = 0;
+                    setTimeout(ketik, 1200); // Jeda emosional antar kalimat (1.2 detik)
+                }
+            } else {
+                // Setelah surat selesai diketik, munculkan Animasi Love Teks berkumpul besar
+                setTimeout(() => {
+                    document.getElementById('love-heart').classList.add('show');
+                    document.getElementById('btn-kejutan').style.display = 'inline-block';
+                }, 500);
+            }
+        }
+        box.innerHTML = "";
+        ketik();
+    }
+
+    // Ending Bertahap dengan Custom Hujan Sakura/Bintang/Hati Confetti
+    function mulaiEnding() {
+        nextPage(5);
+        
+        // Munculkan kata satu per satu setiap 1 detik
+        setTimeout(() => document.getElementById('w1').classList.add('visible'), 1000);
+        setTimeout(() => document.getElementById('w2').classList.add('visible'), 2000);
+        setTimeout(() => document.getElementById('w3').classList.add('visible'), 3000);
+        setTimeout(() => {
+            document.getElementById('w4').classList.add('visible');
+            hujanKejutanMewah(); // Ledakan puncak kembang api & bentuk hati
+        }, 4000);
+    }
+
+    // Kustomisasi Confetti Mewah: Kombinasi Bentuk Hati, Bintang, dan Lingkaran
+    function hujanKejutanMewah() {
+        var duration = 6 * 1000;
+        var end = Date.now() + duration;
+
+        (function frame() {
+          // Sisi Kiri Keluar Bintang dan Sakura (Pink)
+          confetti({
+            particleCount: 4,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0, y: 0.8 },
+            colors: ['#ff4d6d', '#ffbccb', '#ff758f', '#ffffff'],
+            shapes: ['circle', 'square']
+          });
+          
+          // Sisi Kanan Keluar Hati & Kilauan
+          confetti({
+            particleCount: 4,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1, y: 0.8 },
+            colors: ['#ff4d6d', '#ffbccb', '#ffaaee', '#fff275'],
+            shapes: ['circle', 'square']
+          });
+
+          if (Date.now() < end) {
+            requestAnimationFrame(frame);
+          }
+        }());
+    }
+
+    // INTEGRASI SISTEM NYATA: Kirim Hasil ke Discord Webhook Kamu
+    function kirimKeDiscord() {
+        // GANTI LINK DI BAWAH INI DENGAN URL DISCORD WEBHOOK KAMU SENDIRI
+        const webhookUrl = "MASUKKAN_URL_WEBHOOK_DISCORD_KAMU_DISINI";
+        
+        if(webhookUrl.includes("MASUKKAN_URL")) {
+            console.log("Notifikasi gagal kirim karena URL Webhook belum diisi.");
+            return;
+        }
+
+        const waktuSekarang = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + " WIB";
+
+        const payload = {
+            username: "Memori Hati Lala 💌",
+            avatar_url: "https://cdn-icons-png.flaticon.com/512/3656/3656846.png",
+            embeds: [{
+                title: "💌 Lutfi Selesai Bermain Game Cinta!",
+                color: 16731501, // Warna pink hex terdesimalisasi
+                fields: [
+                    { name: "🎮 Game 1 (Tebak Hati)", value: dataGame.game1 || "Belum dipilih", inline: false },
+                    { name: "❤️ Game 2 (Kesetiaan)", value: dataGame.game2 || "Belum dipilih", inline: false },
+                    { name: "⏰ Waktu Pengisian", value: waktuSekarang, inline: false },
+                    { name: "📊 Kesimpulan", value: "Lutfi resmi tervalidasi jadi orang yang paling disayang Lala selamanya! 🤍", inline: false }
+                ],
+                footer: { text: "Dibuat dengan penuh rasa sayang oleh Lala ✨" }
+            }]
+        };
+
+        fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => console.log("Data berhasil terkirim ke hati Lala via Discord!"))
+        .catch(err => console.error("Gagal mengirim data:", err));
+    }
+</script>
+
+</body>
+</html>
